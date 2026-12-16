@@ -6,6 +6,9 @@ import 'test_setup.dart';
 
 void main() {
   setUpAll(setupTestDb);
+  setUpAll(() async {
+    await DatabaseHelper.instance.database;
+  });
 
   test('insert, list, search, update, and delete lectures', () async {
     final db = DatabaseHelper.instance;
